@@ -7,6 +7,8 @@ import { setupSuperforms } from "./phases/05-superforms.js";
 import { setupDotLottie } from "./phases/06-dotlottie.js";
 import { setupArchitecture } from "./phases/07-architecture.js";
 import { addClaudeMd } from "./phases/08-claude-md.js";
+import { setupAspis } from "./phases/09-aspis.js";
+import { setupSpecKit } from "./phases/10-spec-kit.js";
 import { finalize } from "./phases/11-finalize.js";
 import type { ProjectConfig } from "./types.js";
 
@@ -38,6 +40,12 @@ export async function main(config: ProjectConfig) {
 
   // Phase 8: CLAUDE.md
   await addClaudeMd(config);
+
+  // Phase 9: ASPIS governance
+  await setupAspis(config);
+
+  // Phase 10: GitHub Spec Kit
+  await setupSpecKit(config);
 
   // Phase 11: Finalize (install, git init, summary)
   await finalize(config);
