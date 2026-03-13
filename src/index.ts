@@ -1,6 +1,10 @@
 import fse from "fs-extra";
 import * as log from "./utils/log.js";
 import { createSvelteKit } from "./phases/01-create-sveltekit.js";
+import { setupShadcn } from "./phases/03-shadcn.js";
+import { setupConvex } from "./phases/04-convex.js";
+import { setupSuperforms } from "./phases/05-superforms.js";
+import { setupDotLottie } from "./phases/06-dotlottie.js";
 import { setupArchitecture } from "./phases/07-architecture.js";
 import { addClaudeMd } from "./phases/08-claude-md.js";
 import { finalize } from "./phases/11-finalize.js";
@@ -16,6 +20,18 @@ export async function main(config: ProjectConfig) {
 
   // Phase 1+2: Create SvelteKit base with all sv-supported add-ons
   await createSvelteKit(config);
+
+  // Phase 3: shadcn-svelte
+  await setupShadcn(config);
+
+  // Phase 4: Convex
+  await setupConvex(config);
+
+  // Phase 5: Superforms + Formsnap + Zod
+  await setupSuperforms(config);
+
+  // Phase 6: dotLottie
+  await setupDotLottie(config);
 
   // Phase 7: Architecture structure + ESLint boundaries
   await setupArchitecture(config);
