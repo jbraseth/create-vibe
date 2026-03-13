@@ -1,11 +1,14 @@
 {
-  "name": "create-vibe",
+  "name": "@holyspirit.dev/create-vibe",
   "version": "0.1.0",
   "description": "Opinionated SvelteKit project scaffold for AI-assisted development",
   "type": "module",
   "bin": {
-    "create-vibe": "./dist/bin.js"
+    "create-vibe": "dist/bin.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
