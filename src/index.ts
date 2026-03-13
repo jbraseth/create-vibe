@@ -1,6 +1,7 @@
 import fse from "fs-extra";
 import * as log from "./utils/log.js";
 import { createSvelteKit } from "./phases/01-create-sveltekit.js";
+import { setupBetterAuth } from "./phases/02-better-auth.js";
 import { setupShadcn } from "./phases/03-shadcn.js";
 import { setupConvex } from "./phases/04-convex.js";
 import { setupSuperforms } from "./phases/05-superforms.js";
@@ -20,8 +21,11 @@ export async function main(config: ProjectConfig) {
 
   log.intro(config.name);
 
-  // Phase 1+2: Create SvelteKit base with all sv-supported add-ons
+  // Phase 1: Create SvelteKit base with sv-supported add-ons
   await createSvelteKit(config);
+
+  // Phase 2: Better Auth (manual, Convex-first — no drizzle)
+  await setupBetterAuth(config);
 
   // Phase 3: shadcn-svelte
   await setupShadcn(config);

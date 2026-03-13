@@ -18,8 +18,6 @@ export async function createSvelteKit(config: ProjectConfig) {
     "vitest=usages:unit",
     "playwright",
     "storybook",
-    "drizzle=database:sqlite+client:better-sqlite3",
-    "better-auth=demo:none",
   ], {
     label: "Creating SvelteKit project with add-ons",
   });
