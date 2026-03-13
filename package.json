@@ -1,0 +1,30 @@
+{
+  "name": "create-vibe",
+  "version": "0.1.0",
+  "description": "Opinionated SvelteKit project scaffold for AI-assisted development",
+  "type": "module",
+  "bin": {
+    "create-vibe": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run"
+  },
+  "keywords": ["svelte", "sveltekit", "scaffold", "cli", "create"],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^13.1.0",
+    "@clack/prompts": "^0.10.0",
+    "execa": "^9.5.2",
+    "fs-extra": "^11.3.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^22.13.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.0"
+  }
+}
